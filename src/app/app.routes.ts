@@ -1,12 +1,37 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/guards/auth.guard';
 
 export const routes: Routes = [
+  // Public Auth Routes
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./feature/auth/pages/login/login.component').then(
+        (m) => m.LoginComponent,
+      ),
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./feature/auth/pages/register/register.component').then(
+        (m) => m.RegisterComponent,
+      ),
+  },
+  {
+    path: 'auth/callback',
+    loadComponent: () =>
+      import('./feature/auth/pages/callback/callback.component').then(
+        (m) => m.CallbackComponent,
+      ),
+  },
+
+  // Protected Routes
   {
     path: '',
     loadComponent: () =>
       import('./core/layout/wrapper/wrapper.component').then((m) => m.WrapperComponent),
+    canActivate: [authGuard],
     children: [
-      // ── Dashboard ────────────────────────────────
       { path: '', redirectTo: 'dashboard/overview', pathMatch: 'full' },
       {
         path: 'dashboard/overview',
@@ -16,7 +41,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Sales ────────────────────────────────────
+      // Sales
       {
         path: 'sales/quotes',
         loadComponent: () =>
@@ -39,7 +64,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Inventory ────────────────────────────────
+      //  Inventory
       {
         path: 'inventory/products',
         loadComponent: () =>
@@ -62,7 +87,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Suppliers ────────────────────────────────
+      //  Suppliers
       {
         path: 'suppliers/list',
         loadComponent: () =>
@@ -85,7 +110,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Documents ────────────────────────────────
+      //  Documents
       {
         path: 'documents/generated-pdfs',
         loadComponent: () =>
@@ -108,7 +133,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Employees ────────────────────────────────
+      //  Employees
       {
         path: 'employees/users',
         loadComponent: () =>
@@ -124,7 +149,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Company ──────────────────────────────────
+      //  Company
       {
         path: 'company/profile',
         loadComponent: () =>
@@ -147,7 +172,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Settings ─────────────────────────────────
+      //  Settings
       {
         path: 'settings/integrations',
         loadComponent: () =>
@@ -163,7 +188,6 @@ export const routes: Routes = [
           ),
       },
 
-      // Wildcard redirect
       { path: '**', redirectTo: 'dashboard/overview' },
     ],
   },

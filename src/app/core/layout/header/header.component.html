@@ -1,28 +1,56 @@
 <header class="header-root">
-  <!-- Left: mobile toggle + search -->
   <div class="header-left">
     <button class="mobile-toggle" (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">
       <i-lucide [img]="menuIcon" [size]="20"></i-lucide>
     </button>
-
   </div>
 
-  <!-- Right: notifications + user -->
   <div class="header-right">
     <button class="icon-btn" aria-label="Notifications">
       <i-lucide [img]="bellIcon" [size]="19"></i-lucide>
       <span class="notif-dot"></span>
     </button>
 
-    <div class="user-menu">
-      <div class="avatar">
-        <span>A</span>
+    <div class="user-menu-wrapper">
+      <div class="user-menu" (click)="toggleDropdown()">
+        <div class="avatar">
+          <span>A</span>
+        </div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Administrator</span>
+        </div>
+        <i-lucide
+          [img]="chevronIcon"
+          [size]="14"
+          class="user-chevron"
+          [class.chevron-up]="dropdownOpen()"
+        ></i-lucide>
       </div>
-      <div class="user-info">
-        <span class="user-name">Admin</span>
-        <span class="user-role">Administrator</span>
-      </div>
-      <i-lucide [img]="chevronIcon" [size]="14" class="user-chevron"></i-lucide>
+
+      @if (dropdownOpen()) {
+        <div class="dropdown-backdrop" (click)="closeDropdown()"></div>
+        <div class="dropdown-menu">
+          <div class="dropdown-header">
+            <div class="dropdown-avatar">
+              <span>A</span>
+            </div>
+            <div>
+              <span class="dropdown-name">Admin</span>
+              <span class="dropdown-email">admin&#64;inovsmart.com</span>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" (click)="closeDropdown()">
+            <i-lucide [img]="settingsIcon" [size]="15"></i-lucide>
+            <span>Settings</span>
+          </button>
+          <button class="dropdown-item dropdown-item-danger" (click)="onLogout()">
+            <i-lucide [img]="logoutIcon" [size]="15"></i-lucide>
+            <span>Sign out</span>
+          </button>
+        </div>
+      }
     </div>
   </div>
 </header>

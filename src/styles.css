@@ -1,11 +1,7 @@
 @import "tailwindcss";
 
-/*
- * InovSmart SaaS Theme — CSS Custom Properties
- * These power all layout & component styling via Tailwind v4 @theme.
- */
+
 @theme {
-  /* ── Brand ──────────────────────────────────────── */
   --color-primary-50:  #eef2ff;
   --color-primary-100: #e0e7ff;
   --color-primary-200: #c7d2fe;
@@ -17,7 +13,6 @@
   --color-primary-800: #3730a3;
   --color-primary-900: #312e81;
 
-  /* ── Sidebar ────────────────────────────────────── */
   --color-sidebar-bg:       #0f172a;
   --color-sidebar-hover:    #1e293b;
   --color-sidebar-active:   #4f46e5;
@@ -26,29 +21,25 @@
   --color-sidebar-border:   #1e293b;
   --color-sidebar-group:    #64748b;
 
-  /* ── Header ─────────────────────────────────────── */
   --color-header-bg:     #ffffff;
   --color-header-border: #e2e8f0;
 
-  /* ── Surface / Content ──────────────────────────── */
   --color-surface:   #f8fafc;
   --color-card:      #ffffff;
   --color-card-hover:#f1f5f9;
   --color-border:    #e2e8f0;
   --color-muted:     #64748b;
 
-  /* ── Success / Warning / Danger ─────────────────── */
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-danger:  #ef4444;
 
-  /* ── Layout dimensions ──────────────────────────── */
   --sidebar-width: 260px;
   --sidebar-collapsed-width: 72px;
   --header-height: 64px;
 }
 
-/* ── Base resets ─────────────────────────────────── */
+/* ── Base resets  */
 *,
 *::before,
 *::after {
@@ -67,7 +58,7 @@ body {
   color: #1e293b;
 }
 
-/* ── Scrollbar styling ───────────────────────────── */
+/* ── Scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
 }

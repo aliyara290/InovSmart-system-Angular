@@ -49,21 +49,16 @@ interface NavGroup {
   styleUrl: "aside.component.css"
 })
 export class AsideComponent {
-  /** Whether sidebar is collapsed (desktop) */
   collapsed = input<boolean>(false);
 
-  /** Whether sidebar is open on mobile */
   mobileOpen = input<boolean>(false);
 
-  /** Track which groups are expanded */
   private openGroups = signal<Set<string>>(new Set(['Dashboard']));
 
-  /* ── Icon refs ───────────────────────────────── */
   readonly chevronIcon = ChevronDown;
   readonly panelLeftCloseIcon = PanelLeftClose;
   readonly panelLeftIcon = PanelLeft;
 
-  /* ── Navigation structure ────────────────────── */
   readonly navGroups: NavGroup[] = [
     {
       label: 'Dashboard',
@@ -152,8 +147,6 @@ export class AsideComponent {
   }
 
   toggleCollapsed(): void {
-    // Emit to parent — parent controls collapsed state
-    // Dispatching a custom DOM event the layout can listen to
     const event = new CustomEvent('sidebarToggle', { bubbles: true });
     document.dispatchEvent(event);
   }

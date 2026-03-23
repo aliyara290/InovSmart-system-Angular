@@ -1,0 +1,20 @@
+<div class="app-container">
+
+  <app-sidebar
+    [collapsed]="sidebarCollapsed()"
+    [mobileOpen]="mobileOpen()"
+  />
+
+  <main
+    class="main-content"
+
+  >
+    <app-header
+      [style.left]="headerLeft()"
+      (toggleSidebar)="onToggleSidebar()"
+    />
+    <div class="content-inner">
+      <router-outlet/>
+    </div>
+  </main>
+</div>

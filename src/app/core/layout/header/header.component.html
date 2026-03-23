@@ -1,0 +1,28 @@
+<header class="header-root">
+  <!-- Left: mobile toggle + search -->
+  <div class="header-left">
+    <button class="mobile-toggle" (click)="toggleSidebar.emit()" aria-label="Toggle sidebar">
+      <i-lucide [img]="menuIcon" [size]="20"></i-lucide>
+    </button>
+
+  </div>
+
+  <!-- Right: notifications + user -->
+  <div class="header-right">
+    <button class="icon-btn" aria-label="Notifications">
+      <i-lucide [img]="bellIcon" [size]="19"></i-lucide>
+      <span class="notif-dot"></span>
+    </button>
+
+    <div class="user-menu">
+      <div class="avatar">
+        <span>A</span>
+      </div>
+      <div class="user-info">
+        <span class="user-name">Admin</span>
+        <span class="user-role">Administrator</span>
+      </div>
+      <i-lucide [img]="chevronIcon" [size]="14" class="user-chevron"></i-lucide>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,90 @@
+@if (mobileOpen()) {
+  <div
+    class="fixed inset-0 bg-black/40 z-40 lg:hidden backdrop-blur-sm transition-opacity"
+    (click)="closeMobile()"
+  ></div>
+}
+
+<aside
+  [ngClass]="{
+        'translate-x-0': mobileOpen(),
+        '-translate-x-full lg:translate-x-0': !mobileOpen()
+      }"
+  [style.width]="collapsed() ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)'"
+  class="aside-root"
+>
+  <!-- Brand -->
+  <div class="brand-area">
+    @if (!collapsed()) {
+      <div class="flex items-center gap-2.5">
+        <div class="brand-icon">
+          <span class="text-white font-bold text-sm">IS</span>
+        </div>
+        <div>
+          <h1 class="text-white text-base font-semibold leading-tight tracking-tight">InovSmart</h1>
+          <p class="text-[10px] text-sidebar-text font-medium uppercase tracking-widest">Business Suite</p>
+        </div>
+      </div>
+    } @else {
+      <div class="brand-icon mx-auto">
+        <span class="text-white font-bold text-sm">IS</span>
+      </div>
+    }
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav-container">
+    @for (group of navGroups; track group.label) {
+      <div class="nav-group">
+        <!-- Group header (expandable) -->
+        <button
+          class="group-header"
+          [ngClass]="{ 'justify-center': collapsed() }"
+          (click)="toggleGroup(group.label)"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <i-lucide [img]="group.icon" class="nav-icon" [size]="18"></i-lucide>
+            @if (!collapsed()) {
+              <span class="group-label">{{ group.label }}</span>
+            }
+          </div>
+          @if (!collapsed()) {
+            <i-lucide
+              [img]="chevronIcon"
+              class="chevron-icon"
+              [ngClass]="{ 'rotate-180': isGroupOpen(group.label) }"
+              [size]="14"
+            ></i-lucide>
+          }
+        </button>
+
+        <!-- Children -->
+        @if (isGroupOpen(group.label) && !collapsed()) {
+          <div class="children-list">
+            @for (child of group.children; track child.route) {
+              <a
+                class="child-link"
+                [routerLink]="child.route"
+                routerLinkActive="child-active"
+                (click)="closeMobile()"
+              >
+                <i-lucide [img]="child.icon" [size]="15" class="child-icon"></i-lucide>
+                <span>{{ child.label }}</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    }
+  </nav>
+
+  <!-- Collapse toggle (desktop only) -->
+  <div class="collapse-area">
+    <button class="collapse-btn" (click)="toggleCollapsed()">
+      <i-lucide [img]="collapsed() ? panelLeftIcon : panelLeftCloseIcon" [size]="18"></i-lucide>
+      @if (!collapsed()) {
+        <span class="text-xs">Collapse</span>
+      }
+    </button>
+  </div>
+</aside>

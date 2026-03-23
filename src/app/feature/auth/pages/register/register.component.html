@@ -1,0 +1,242 @@
+<div class="register-page">
+  <div class="register-card">
+    <div class="brand">
+      <div class="brand-icon">
+        <span>IS</span>
+      </div>
+      <h1>Create your account</h1>
+      <p>Set up your business suite in 2 simple steps</p>
+    </div>
+
+    <div class="stepper">
+      <div class="step" [class.active]="currentStep() >= 1" [class.completed]="currentStep() > 1">
+        <div class="step-circle">
+          @if (currentStep() > 1) {
+            <i-lucide [img]="checkIcon" [size]="14"></i-lucide>
+          } @else {
+            <i-lucide [img]="userIcon" [size]="14"></i-lucide>
+          }
+        </div>
+        <span class="step-label">Owner</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep() > 1"></div>
+      <div class="step" [class.active]="currentStep() >= 2">
+        <div class="step-circle">
+          <i-lucide [img]="buildingIcon" [size]="14"></i-lucide>
+        </div>
+        <span class="step-label">Company</span>
+      </div>
+    </div>
+
+    @if (error()) {
+      <div class="error-banner">
+        {{ error() }}
+      </div>
+    }
+
+    @if (currentStep() === 1) {
+      <form [formGroup]="ownerForm" (ngSubmit)="nextStep()" class="form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              placeholder="John"
+              [class.input-error]="hasError(ownerForm, 'firstName')"
+            />
+            @if (hasError(ownerForm, 'firstName')) {
+              <span class="field-error">First name is required (min 2 chars)</span>
+            }
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              id="lastName"
+              type="text"
+              formControlName="lastName"
+              placeholder="Doe"
+              [class.input-error]="hasError(ownerForm, 'lastName')"
+            />
+            @if (hasError(ownerForm, 'lastName')) {
+              <span class="field-error">Last name is required (min 2 chars)</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ownerEmail">Email Address</label>
+          <input
+            id="ownerEmail"
+            type="email"
+            formControlName="email"
+            placeholder="john@company.com"
+            [class.input-error]="hasError(ownerForm, 'email')"
+          />
+          @if (hasError(ownerForm, 'email')) {
+            <span class="field-error">Valid email is required</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Minimum 8 characters"
+            [class.input-error]="hasError(ownerForm, 'password')"
+          />
+          @if (hasError(ownerForm, 'password')) {
+            <span class="field-error">Password must be at least 8 characters</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="Re-enter your password"
+            [class.input-error]="passwordsMismatch && ownerForm.get('confirmPassword')?.touched"
+          />
+          @if (passwordsMismatch && ownerForm.get('confirmPassword')?.touched) {
+            <span class="field-error">Passwords do not match</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <span>Continue</span>
+          <i-lucide [img]="arrowRightIcon" [size]="16"></i-lucide>
+        </button>
+      </form>
+    }
+
+    @if (currentStep() === 2) {
+      <form [formGroup]="companyForm" (ngSubmit)="onSubmit()" class="form">
+        <div class="form-group">
+          <label for="companyName">Company Name</label>
+          <input
+            id="companyName"
+            type="text"
+            formControlName="name"
+            placeholder="Acme Corp"
+            [class.input-error]="hasError(companyForm, 'name')"
+          />
+          @if (hasError(companyForm, 'name')) {
+            <span class="field-error">Company name is required</span>
+          }
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyEmail">Company Email</label>
+            <input
+              id="companyEmail"
+              type="email"
+              formControlName="email"
+              placeholder="info@acme.com"
+              [class.input-error]="hasError(companyForm, 'email')"
+            />
+            @if (hasError(companyForm, 'email')) {
+              <span class="field-error">Valid email is required</span>
+            }
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="+1 234 567 890"
+              [class.input-error]="hasError(companyForm, 'phone')"
+            />
+            @if (hasError(companyForm, 'phone')) {
+              <span class="field-error">Phone number is required</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            formControlName="address"
+            placeholder="123 Business Ave, City"
+            [class.input-error]="hasError(companyForm, 'address')"
+          />
+          @if (hasError(companyForm, 'address')) {
+            <span class="field-error">Address is required</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="industry">Industry</label>
+          <select
+            id="industry"
+            formControlName="industry"
+            [class.input-error]="hasError(companyForm, 'industry')"
+          >
+            <option value="" disabled>Select an industry</option>
+            @for (ind of industries; track ind) {
+              <option [value]="ind">{{ ind }}</option>
+            }
+          </select>
+          @if (hasError(companyForm, 'industry')) {
+            <span class="field-error">Industry is required</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Subscription Plan</label>
+          <div class="plan-grid">
+            @for (plan of plans; track plan.id) {
+              <div
+                class="plan-card"
+                [class.plan-selected]="companyForm.value.subscriptionPlan === plan.id"
+                (click)="selectPlan(plan.id)"
+              >
+                <div class="plan-header">
+                  <span class="plan-name">{{ plan.name }}</span>
+                  <span class="plan-price">{{ plan.price }}</span>
+                </div>
+                <ul class="plan-features">
+                  @for (feat of plan.features; track feat) {
+                    <li>
+                      <i-lucide [img]="checkIcon" [size]="12"></i-lucide>
+                      <span>{{ feat }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" (click)="prevStep()">
+            <i-lucide [img]="arrowLeftIcon" [size]="16"></i-lucide>
+            <span>Back</span>
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="loading()">
+            @if (loading()) {
+              <i-lucide [img]="loaderIcon" [size]="16" class="animate-spin"></i-lucide>
+              <span>Creating...</span>
+            } @else {
+              <span>Create Account</span>
+              <i-lucide [img]="checkIcon" [size]="16"></i-lucide>
+            }
+          </button>
+        </div>
+      </form>
+    }
+
+    <div class="form-footer">
+      <span>Already have an account?</span>
+      <a routerLink="/login">Sign in</a>
+    </div>
+  </div>
+</div>

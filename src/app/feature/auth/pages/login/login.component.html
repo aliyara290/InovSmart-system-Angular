@@ -1,0 +1,36 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">
+        <span>IS</span>
+      </div>
+      <h1>Welcome back</h1>
+      <p>Sign in to your InovSmart account</p>
+    </div>
+
+    <div class="login-actions">
+      <button class="btn-login" (click)="onLogin()" [disabled]="loading()">
+        @if (loading()) {
+          <i-lucide [img]="loaderIcon" [size]="18" class="animate-spin"></i-lucide>
+          <span>Redirecting...</span>
+        } @else {
+          <i-lucide [img]="shieldIcon" [size]="18"></i-lucide>
+          <span>Sign in with Keycloak</span>
+        }
+      </button>
+
+      <div class="divider">
+        <span>Secure SSO authentication</span>
+      </div>
+
+      <div class="info-box">
+        <p>You'll be redirected to your organization's identity provider for secure authentication.</p>
+      </div>
+    </div>
+
+    <div class="login-footer">
+      <span>Don't have an account?</span>
+      <a routerLink="/register">Create one</a>
+    </div>
+  </div>
+</div>

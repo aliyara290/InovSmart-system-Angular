@@ -190,31 +190,31 @@
           }
         </div>
 
-        <div class="form-group">
-          <label>Subscription Plan</label>
-          <div class="plan-grid">
-            @for (plan of plans; track plan.id) {
-              <div
-                class="plan-card"
-                [class.plan-selected]="companyForm.value.subscriptionPlan === plan.id"
-                (click)="selectPlan(plan.id)"
-              >
-                <div class="plan-header">
-                  <span class="plan-name">{{ plan.name }}</span>
-                  <span class="plan-price">{{ plan.price }}</span>
-                </div>
-                <ul class="plan-features">
-                  @for (feat of plan.features; track feat) {
-                    <li>
-                      <i-lucide [img]="checkIcon" [size]="12"></i-lucide>
-                      <span>{{ feat }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
-            }
-          </div>
-        </div>
+<!--        <div class="form-group">-->
+<!--          <label>Subscription Plan</label>-->
+<!--          <div class="plan-grid">-->
+<!--            @for (plan of plans; track plan.id) {-->
+<!--              <div-->
+<!--                class="plan-card"-->
+<!--                [class.plan-selected]="companyForm.value.subscriptionPlan === plan.id"-->
+<!--                (click)="selectPlan(plan.id)"-->
+<!--              >-->
+<!--                <div class="plan-header">-->
+<!--                  <span class="plan-name">{{ plan.name }}</span>-->
+<!--                  <span class="plan-price">{{ plan.price }}</span>-->
+<!--                </div>-->
+<!--                <ul class="plan-features">-->
+<!--                  @for (feat of plan.features; track feat) {-->
+<!--                    <li>-->
+<!--                      <i-lucide [img]="checkIcon" [size]="12"></i-lucide>-->
+<!--                      <span>{{ feat }}</span>-->
+<!--                    </li>-->
+<!--                  }-->
+<!--                </ul>-->
+<!--              </div>-->
+<!--            }-->
+<!--          </div>-->
+<!--        </div>-->
 
         <div class="btn-row">
           <button type="button" class="btn-secondary" (click)="prevStep()">

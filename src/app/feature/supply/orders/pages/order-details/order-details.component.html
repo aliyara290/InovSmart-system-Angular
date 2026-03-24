@@ -1,0 +1,262 @@
+<div class="bg-gray-50">
+  <div class="w-full">
+    @if (state$ | async; as state) {
+      @if (state.loading) {
+        <div class="flex justify-center items-center py-12">
+          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        </div>
+      }
+
+      @if (state.error) {
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6">
+          <p class="text-sm text-red-700">{{ state.error }}</p>
+        </div>
+      }
+
+      @if (state.selectedOrder; as order) {
+        <div class="mb-6">
+          <button
+            (click)="goBack()"
+            class="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 transition-colors"
+          >
+            <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Orders
+          </button>
+        </div>
+
+        <div class="bg-white shadow-sm rounded-lg overflow-hidden mb-6 border-l-4" [ngClass]="{
+          'border-yellow-500': order.status === 'CREATED',
+          'border-blue-500': order.status === 'SENT',
+          'border-green-500': order.status === 'DELIVERED',
+          'border-red-500': order.status === 'CANCELLED'
+        }">
+          <div class="px-8 py-6">
+            <div class="flex items-start justify-between">
+              <div class="flex-1">
+                <div class="flex items-center gap-3 mb-2">
+                  <h1 class="text-3xl font-bold text-gray-900">{{ order.orderNumber }}</h1>
+                  <span [ngClass]="{
+                    'bg-yellow-100 text-yellow-800 border-yellow-300': order.status === 'CREATED',
+                    'bg-blue-100 text-blue-800 border-blue-300': order.status === 'SENT',
+                    'bg-green-100 text-green-800 border-green-300': order.status === 'DELIVERED',
+                    'bg-red-100 text-red-800 border-red-300': order.status === 'CANCELLED'
+                  }" class="inline-flex items-center px-3 py-1 text-xs font-bold rounded-md border-2">
+                    {{ order.status }}
+                  </span>
+                </div>
+                <div class="flex items-center gap-6 text-sm text-gray-600">
+                  <div class="flex items-center gap-2">
+                    <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>{{ order.createdAt | date:'MMM d, y' }}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <span>{{ order.createdBy }}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <svg class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span>{{ order.supplierName }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <div class="lg:col-span-2 space-y-6">
+            <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+              <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <svg class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                  Supplier Information
+                </h3>
+              </div>
+              <div class="px-6 py-5">
+                <dl class="grid grid-cols-2 gap-4">
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Supplier</dt>
+                    <dd class="text-base font-semibold text-gray-900">{{ order.supplierName }}</dd>
+                  </div>
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Order ID</dt>
+                    <dd class="text-base font-mono text-gray-900">{{ order.id | slice:0:8 }}...</dd>
+                  </div>
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Created By</dt>
+                    <dd class="text-base font-semibold text-gray-900">{{ order.createdBy }}</dd>
+                  </div>
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-1">Created Date</dt>
+                    <dd class="text-base text-gray-900">{{ order.createdAt | date:'short' }}</dd>
+                  </div>
+                </dl>
+                @if (order.notes) {
+                  <div class="mt-4 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+                    <p class="text-xs font-medium text-blue-900 uppercase tracking-wider mb-1">Notes</p>
+                    <p class="text-sm text-gray-700">{{ order.notes }}</p>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Order Items Card -->
+            <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+              <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <svg class="h-5 w-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                  Order Items
+                  <span class="ml-2 px-2 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-full">{{ order.items.length }}</span>
+                </h3>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Product
+                      </th>
+                      <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Quantity
+                      </th>
+                      <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Unit Price
+                      </th>
+                      <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Subtotal
+                      </th>
+                      <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        Delivered
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-gray-200">
+                    @for (item of order.items; track item.id) {
+                      <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900">
+                          {{ item.productName }}
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                          <span class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-800 text-sm font-bold rounded-full">
+                            {{ item.quantity }}
+                          </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right text-gray-700">
+                          {{ item.unitPrice | currency:'EUR':'symbol':'1.2-2' }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-bold text-gray-900">
+                          {{ item.subtotal | currency:'EUR':'symbol':'1.2-2' }}
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                          <span class="inline-flex items-center px-3 py-1 bg-green-100 text-green-800 text-sm font-bold rounded-full">
+                            {{ item.deliveredQuantity }}
+                          </span>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column - Financial Summary & Actions -->
+          <div class="space-y-6">
+            <!-- Financial Summary Card -->
+            <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+              <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <svg class="h-5 w-5 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Financial Summary
+                </h3>
+              </div>
+              <div class="px-6 py-5 space-y-4">
+                <div class="p-4 bg-gray-50 rounded-lg">
+                  <dt class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Subtotal (Excl. Tax)</dt>
+                  <dd class="text-2xl font-bold text-gray-900">{{ order.totalExcludingTax | currency:'EUR':'symbol':'1.2-2' }}</dd>
+                </div>
+                <div class="p-4 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg">
+                  <dt class="text-xs font-medium text-green-700 uppercase tracking-wider mb-2">Total (Incl. Tax)</dt>
+                  <dd class="text-3xl font-bold text-green-700">{{ order.totalTTC | currency:'EUR':'symbol':'1.2-2' }}</dd>
+                </div>
+                <div class="pt-4 border-t border-gray-200">
+                  <div class="flex items-center justify-between text-sm">
+                    <span class="text-gray-500">Items:</span>
+                    <span class="font-semibold text-gray-900">{{ order.items.length }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons Card -->
+            @if (canUpdateStatus || canCancel) {
+              <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+                <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+                  <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                    <svg class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                    Actions
+                  </h3>
+                </div>
+                <div class="px-6 py-5 space-y-3">
+                  @if (canUpdateStatus && order.status !== 'CANCELLED') {
+                    <div>
+                      <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">Update Status</p>
+                      <div class="space-y-2">
+                        @for (status of orderStatuses; track status) {
+                          @if (status !== order.status) {
+                            <button
+                              (click)="updateStatus(status)"
+                              [ngClass]="{
+                                'bg-yellow-500 hover:bg-yellow-600 border-yellow-600': status === 'CREATED',
+                                'bg-blue-500 hover:bg-blue-600 border-blue-600': status === 'SENT',
+                                'bg-green-500 hover:bg-green-600 border-green-600': status === 'DELIVERED',
+                                'bg-red-500 hover:bg-red-600 border-red-600': status === 'CANCELLED'
+                              }"
+                              class="w-full px-4 py-2 text-white text-sm font-bold rounded-lg shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2"
+                            >
+                              Mark as {{ status }}
+                            </button>
+                          }
+                        }
+                      </div>
+                    </div>
+                  }
+                  @if (canCancel && order.status !== 'CANCELLED' && order.status !== 'DELIVERED') {
+                    <div class="pt-3 border-t border-gray-200">
+                      <button
+                        (click)="cancelOrder()"
+                        class="w-full px-4 py-3 bg-red-600 text-white text-sm font-bold rounded-lg shadow-md hover:bg-red-700 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                      >
+                        <svg class="h-5 w-5 inline mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        Cancel Order
+                      </button>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+</div>

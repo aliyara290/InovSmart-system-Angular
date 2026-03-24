@@ -1,0 +1,155 @@
+<div class="bg-gray-50">
+  <div class="w-full">
+    <div class="mb-6 flex items-center justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">Company Users</h2>
+        <p class="mt-1 text-sm text-gray-500">Manage users and their access levels</p>
+      </div>
+      <div class="flex gap-3">
+        @if (canInvite) {
+          <a
+            routerLink="/company/invite"
+            class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          >
+            <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Invite User
+          </a>
+        }
+      </div>
+    </div>
+
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white shadow-sm rounded-lg overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-200">
+          <h3 class="text-lg font-medium text-gray-900">Users List</h3>
+        </div>
+
+        @if (state$ | async; as state) {
+          @if (state.error) {
+            <div class="px-6 py-4 bg-red-50 border-l-4 border-red-500">
+              <p class="text-sm text-red-700">{{ state.error }}</p>
+            </div>
+          }
+
+          <app-users-table
+            [users]="state.users"
+            [loading]="state.loading"
+            (changeRole)="onChangeRole($event)"
+            (changeStatus)="onChangeStatus($event)"
+            (removeUser)="onRemoveUser($event)"
+          />
+        }
+      </div>
+
+      <div class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="bg-white shadow-sm rounded-lg p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-gray-600">Total Users</p>
+                <p class="text-3xl font-bold text-gray-900 mt-2">{{ totalUsers }}</p>
+              </div>
+              <div class="p-3 bg-blue-100 rounded-full">
+                <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white shadow-sm rounded-lg p-6">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm font-medium text-gray-600">Active Users</p>
+                <p class="text-3xl font-bold text-green-600 mt-2">{{ activeUsers }}</p>
+              </div>
+              <div class="p-3 bg-green-100 rounded-full">
+                <svg class="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!--      <div class="bg-white shadow-sm rounded-lg p-6">-->
+          <!--        <div class="flex items-center justify-between">-->
+          <!--          <div>-->
+          <!--            <p class="text-sm font-medium text-gray-600">Pending</p>-->
+          <!--            <p class="text-3xl font-bold text-yellow-600 mt-2">{{ pendingUsers }}</p>-->
+          <!--          </div>-->
+          <!--          <div class="p-3 bg-yellow-100 rounded-full">-->
+          <!--            <svg class="h-8 w-8 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">-->
+          <!--              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />-->
+          <!--            </svg>-->
+          <!--          </div>-->
+          <!--        </div>-->
+          <!--      </div>-->
+
+          <!--      <div class="bg-white shadow-sm rounded-lg p-6">-->
+          <!--        <div class="flex items-center justify-between">-->
+          <!--          <div>-->
+          <!--            <p class="text-sm font-medium text-gray-600">Admins</p>-->
+          <!--            <p class="text-3xl font-bold text-purple-600 mt-2">{{ adminUsers }}</p>-->
+          <!--          </div>-->
+          <!--          <div class="p-3 bg-purple-100 rounded-full">-->
+          <!--            <svg class="h-8 w-8 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">-->
+          <!--              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />-->
+          <!--            </svg>-->
+          <!--          </div>-->
+          <!--        </div>-->
+          <!--      </div>-->
+        </div>
+        <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+          <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+            <h3 class="text-lg font-medium text-gray-900">Quick Actions</h3>
+          </div>
+          <div class="px-6 py-4 space-y-3">
+            @if (canInvite) {
+              <a
+                routerLink="/company/invite"
+                class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200"
+              >
+                <div class="p-2 bg-blue-100 rounded-lg">
+                  <svg class="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-sm font-medium text-gray-900">Invite User</p>
+                  <p class="text-xs text-gray-500">Add new team member</p>
+                </div>
+              </a>
+            }
+
+
+
+            <a
+              routerLink="/company/profile"
+              class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200"
+            >
+              <div class="p-2 bg-purple-100 rounded-lg">
+                <svg class="h-5 w-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <p class="text-sm font-medium text-gray-900">Company Profile</p>
+                <p class="text-xs text-gray-500">View settings</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</div>

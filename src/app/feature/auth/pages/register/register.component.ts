@@ -68,11 +68,11 @@ export class RegisterComponent {
     'Other',
   ];
 
-  readonly plans = [
-    { id: 'starter', name: 'Starter', price: '$29/mo', features: ['5 users', '1 GB storage', 'Basic support'] },
-    { id: 'professional', name: 'Professional', price: '$79/mo', features: ['25 users', '10 GB storage', 'Priority support'] },
-    { id: 'enterprise', name: 'Enterprise', price: '$199/mo', features: ['Unlimited users', '100 GB storage', '24/7 support'] },
-  ];
+  // readonly plans = [
+  //   { id: 'free', name: 'Free', price: '$29/mo', features: ['5 users', '1 GB storage', 'Basic support'] },
+  //   { id: 'professional', name: 'Professional', price: '$79/mo', features: ['25 users', '10 GB storage', 'Priority support'] },
+  //   { id: 'enterprise', name: 'Enterprise', price: '$199/mo', features: ['Unlimited users', '100 GB storage', '24/7 support'] },
+  // ];
 
   get passwordsMismatch(): boolean {
     return this.ownerForm.value.password !== this.ownerForm.value.confirmPassword;
@@ -116,7 +116,7 @@ export class RegisterComponent {
         phone: company.phone,
         address: company.address,
         industry: company.industry,
-        subscriptionPlan: company.subscriptionPlan,
+        subscriptionPlan: "FREE",
       },
     };
 

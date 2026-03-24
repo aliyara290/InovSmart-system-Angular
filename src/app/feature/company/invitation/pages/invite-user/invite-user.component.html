@@ -1,0 +1,207 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8">
+  <div class="flex gap-6 items-start">
+    <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+      <div class="px-6 py-5 border-b border-gray-200">
+        <h2 class="text-2xl font-bold text-gray-900">Invite User</h2>
+        <p class="mt-1 text-sm text-gray-500">Send an invitation to a new user to join your company</p>
+      </div>
+
+      @if (state$ | async; as state) {
+        @if (state.success) {
+          <div class="px-6 py-4 bg-green-50 border-l-4 border-green-500">
+            <div class="flex items-start">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-green-800">
+                  Invitation sent successfully!
+                </p>
+                <p class="mt-1 text-sm text-green-700">
+                  The user will receive an email from Keycloak to verify their email and set up their password.
+                </p>
+                <p class="mt-1 text-xs text-green-600">
+                  Redirecting to users list...
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (state.error) {
+          <div class="px-6 py-4 bg-red-50 border-l-4 border-red-500">
+            <div class="flex items-start">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-red-800">Error sending invitation</p>
+                <p class="mt-1 text-sm text-red-700">{{ state.error }}</p>
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="px-6 py-6">
+          <form [formGroup]="inviteForm" (ngSubmit)="onSubmit()">
+            <div class="space-y-6">
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">
+                  Email Address <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  formControlName="email"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="user@example.com"
+                />
+                @if (inviteForm.get('email')?.invalid && inviteForm.get('email')?.touched) {
+                  <p class="mt-1 text-sm text-red-600">
+                    @if (inviteForm.get('email')?.errors?.['required']) {
+                      Email is required
+                    } @else if (inviteForm.get('email')?.errors?.['email']) {
+                      Please enter a valid email address
+                    }
+                  </p>
+                }
+              </div>
+
+              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label for="firstName" class="block text-sm font-medium text-gray-700">
+                    First Name <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    formControlName="firstName"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    placeholder="John"
+                  />
+                  @if (inviteForm.get('firstName')?.invalid && inviteForm.get('firstName')?.touched) {
+                    <p class="mt-1 text-sm text-red-600">First name is required</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="lastName" class="block text-sm font-medium text-gray-700">
+                    Last Name <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    formControlName="lastName"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                    placeholder="Doe"
+                  />
+                  @if (inviteForm.get('lastName')?.invalid && inviteForm.get('lastName')?.touched) {
+                    <p class="mt-1 text-sm text-red-600">Last name is required</p>
+                  }
+                </div>
+              </div>
+
+              <div>
+                <label for="role" class="block text-sm font-medium text-gray-700">
+                  Role <span class="text-red-500">*</span>
+                </label>
+                <select
+                  id="role"
+                  formControlName="role"
+                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  @for (role of userRoles; track role) {
+                    <option [value]="role">{{ role }}</option>
+                  }
+                </select>
+                <p class="mt-1 text-xs text-gray-500">
+                  Select the role for this user. Roles determine access levels and permissions.
+                </p>
+              </div>
+
+              <div class="bg-blue-50 border-l-4 border-blue-400 p-4">
+                <div class="flex">
+                  <div class="flex-shrink-0">
+                    <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                  <div class="ml-3">
+                    <p class="text-sm text-blue-700">
+                      <strong>How it works:</strong> The user will be created in Keycloak immediately and will receive an email with a verification link. They will need to verify their email and set their password on first login.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                (click)="cancel()"
+                class="px-4 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                (click)="resetForm()"
+                class="px-4 py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+              >
+                Reset
+              </button>
+              <button
+                type="submit"
+                [disabled]="!inviteForm.valid || state.loading"
+                class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                @if (state.loading) {
+                  <span class="flex items-center gap-2">
+                    <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Sending Invitation...
+                  </span>
+                } @else {
+
+                  Send Invitation
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+    </div>
+
+    <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h3 class="text-lg font-medium text-gray-900">Role Descriptions</h3>
+      </div>
+      <div class="px-6 py-4">
+        <dl class="space-y-4">
+          <div>
+            <dt class="text-sm font-semibold text-gray-900">OWNER</dt>
+            <dd class="mt-1 text-sm text-gray-600">Full access to all features including company deletion, user management, and role changes.</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-gray-900">MANAGER</dt>
+            <dd class="mt-1 text-sm text-gray-600">Can invite users, change user status, and manage company information. Cannot delete company or change user roles.</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-gray-900">ACCOUNTANT</dt>
+            <dd class="mt-1 text-sm text-gray-600">Read-only access to company and user information. Cannot make changes.</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-semibold text-gray-900">EMPLOYEE</dt>
+            <dd class="mt-1 text-sm text-gray-600">Read-only access to company and user information. Cannot make changes.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

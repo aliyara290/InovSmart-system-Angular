@@ -1,0 +1,19 @@
+<div class="dialog-backdrop" (click)="onBackdropClick($event)">
+  <div class="dialog-container">
+    <div class="dialog-icon" [class.dialog-icon-danger]="danger()">
+      <i-lucide [img]="alertIcon" [size]="24"></i-lucide>
+    </div>
+    <h3 class="dialog-title">{{ title() }}</h3>
+    <p class="dialog-message">{{ message() }}</p>
+    <div class="dialog-actions">
+      <button class="btn-cancel" (click)="cancelled.emit()">Cancel</button>
+      <button
+        class="btn-confirm"
+        [class.btn-danger]="danger()"
+        (click)="confirmed.emit()"
+      >
+        {{ confirmLabel() }}
+      </button>
+    </div>
+  </div>
+</div>

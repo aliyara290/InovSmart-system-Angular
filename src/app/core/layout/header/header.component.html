@@ -14,11 +14,11 @@
     <div class="user-menu-wrapper">
       <div class="user-menu" (click)="toggleDropdown()">
         <div class="avatar">
-          <span>A</span>
+          <span>{{ userInitials }}</span>
         </div>
         <div class="user-info">
-          <span class="user-name">Admin</span>
-          <span class="user-role">Administrator</span>
+          <span class="user-name">{{ userName }}</span>
+          <span class="user-role">{{ userEmail }}</span>
         </div>
         <i-lucide
           [img]="chevronIcon"
@@ -33,11 +33,11 @@
         <div class="dropdown-menu">
           <div class="dropdown-header">
             <div class="dropdown-avatar">
-              <span>A</span>
+              <span>{{ userInitials }}</span>
             </div>
             <div>
-              <span class="dropdown-name">Admin</span>
-              <span class="dropdown-email">admin&#64;inovsmart.com</span>
+              <span class="dropdown-name">{{ userName }}</span>
+              <span class="dropdown-email">{{ userEmail }}</span>
             </div>
           </div>
           <div class="dropdown-divider"></div>

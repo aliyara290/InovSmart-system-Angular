@@ -1,6 +1,7 @@
 import { Component, inject, signal, output } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { AuthActions } from '../../../core/auth/store/auth.actions';
+import { UserService } from '../../auth/services/user.service';
 import {
   LucideAngularModule,
   Menu,
@@ -21,6 +22,7 @@ import {
 })
 export class HeaderComponent {
   private readonly store = inject(Store);
+  private readonly userService = inject(UserService);
 
   readonly toggleSidebar = output<void>();
   readonly dropdownOpen = signal(false);
@@ -32,6 +34,22 @@ export class HeaderComponent {
   readonly userIcon = User;
   readonly logoutIcon = LogOut;
   readonly settingsIcon = Settings;
+
+  get userInfo() {
+    return this.userService.getUserInfo();
+  }
+
+  get userName(): string {
+    return this.userInfo?.fullName || 'User';
+  }
+
+  get userEmail(): string {
+    return this.userInfo?.email || '';
+  }
+
+  get userInitials(): string {
+    return this.userInfo?.initials || 'U';
+  }
 
   toggleDropdown(): void {
     this.dropdownOpen.update((v) => !v);

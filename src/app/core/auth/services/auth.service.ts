@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { RegisterRequest, RegisterResponse, AuthTokens } from '../types/auth.types';
 import { KEYCLOAK_CONFIG, getKeycloakTokenUrl, getKeycloakAuthUrl, getKeycloakLogoutUrl } from './keycloak.config';
+import {environmentsDev} from '../../../../environements/environments-dev';
 
 interface KeycloakTokenResponse {
   access_token: string;
@@ -18,7 +19,7 @@ interface KeycloakTokenResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = '/api/v1/companies/register';
+  private readonly apiUrl = environmentsDev.GATEWAY_COMPANY_URL + "/companies/register";
 
   register(payload: RegisterRequest): Observable<RegisterResponse> {
     return this.http.post<RegisterResponse>(this.apiUrl, payload);

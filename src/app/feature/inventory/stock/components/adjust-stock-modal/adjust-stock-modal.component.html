@@ -1,0 +1,39 @@
+<app-modal title="Adjust Stock" (closed)="closed.emit()">
+  <div class="context-info">
+    <span class="context-label">Current Total:</span>
+    <strong>{{ stock().quantityTotal }}</strong>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div class="form-group">
+      <label for="adjQty">New Quantity Total</label>
+      <input id="adjQty" type="number" formControlName="newQuantityTotal" min="1" [class.input-error]="hasError('newQuantityTotal')" />
+      @if (hasError('newQuantityTotal')) { <span class="field-error">Must be positive</span> }
+    </div>
+
+    <div class="form-group">
+      <label for="adjRef">Reference Type</label>
+      <select id="adjRef" formControlName="referenceType">
+        @for (t of referenceTypes; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="adjReason">Reason</label>
+      <textarea id="adjReason" formControlName="reason" rows="2" placeholder="Optional reason"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="adjBy">Performed By (User ID)</label>
+      <input id="adjBy" type="text" formControlName="performedBy" placeholder="User UUID" [class.input-error]="hasError('performedBy')" />
+      @if (hasError('performedBy')) { <span class="field-error">Required</span> }
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn-submit">Adjust</button>
+    </div>
+  </form>
+</app-modal>

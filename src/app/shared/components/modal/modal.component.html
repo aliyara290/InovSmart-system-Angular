@@ -1,0 +1,13 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2 class="modal-title">{{ title() }}</h2>
+      <button class="modal-close" (click)="closed.emit()">
+        <i-lucide [img]="xIcon" [size]="18"></i-lucide>
+      </button>
+    </div>
+    <div class="modal-body">
+      <ng-content />
+    </div>
+  </div>
+</div>

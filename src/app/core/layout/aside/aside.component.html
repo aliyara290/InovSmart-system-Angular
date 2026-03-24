@@ -7,13 +7,12 @@
 
 <aside
   [ngClass]="{
-        'translate-x-0': mobileOpen(),
-        '-translate-x-full lg:translate-x-0': !mobileOpen()
-      }"
+    'translate-x-0': mobileOpen(),
+    '-translate-x-full lg:translate-x-0': !mobileOpen()
+  }"
   [style.width]="collapsed() ? 'var(--sidebar-collapsed-width)' : 'var(--sidebar-width)'"
   class="aside-root"
 >
-  <!-- Brand -->
   <div class="brand-area">
     @if (!collapsed()) {
       <div class="flex items-center gap-2.5">
@@ -32,11 +31,9 @@
     }
   </div>
 
-  <!-- Navigation -->
   <nav class="nav-container">
     @for (group of navGroups; track group.label) {
       <div class="nav-group">
-        <!-- Group header (expandable) -->
         <button
           class="group-header"
           [ngClass]="{ 'justify-center': collapsed() }"
@@ -58,7 +55,6 @@
           }
         </button>
 
-        <!-- Children -->
         @if (isGroupOpen(group.label) && !collapsed()) {
           <div class="children-list">
             @for (child of group.children; track child.route) {
@@ -78,7 +74,6 @@
     }
   </nav>
 
-  <!-- Collapse toggle (desktop only) -->
   <div class="collapse-area">
     <button class="collapse-btn" (click)="toggleCollapsed()">
       <i-lucide [img]="collapsed() ? panelLeftIcon : panelLeftCloseIcon" [size]="18"></i-lucide>

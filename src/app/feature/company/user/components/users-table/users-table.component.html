@@ -1,0 +1,210 @@
+<div class="overflow-x-auto">
+  @if (loading) {
+    <div class="flex justify-center items-center py-12">
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+    </div>
+  } @else if (users.length === 0) {
+    <div class="text-center py-12">
+      <p class="text-gray-500">No users found</p>
+    </div>
+  } @else {
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th 
+            (click)="sort('email')"
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+          >
+            <div class="flex items-center gap-1">
+              Email
+              @if (sortColumn === 'email') {
+                <span class="text-blue-600">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+              }
+            </div>
+          </th>
+          <th 
+            (click)="sort('firstName')"
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+          >
+            <div class="flex items-center gap-1">
+              First Name
+              @if (sortColumn === 'firstName') {
+                <span class="text-blue-600">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+              }
+            </div>
+          </th>
+          <th 
+            (click)="sort('lastName')"
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+          >
+            <div class="flex items-center gap-1">
+              Last Name
+              @if (sortColumn === 'lastName') {
+                <span class="text-blue-600">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+              }
+            </div>
+          </th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Role
+          </th>
+          <th 
+            (click)="sort('status')"
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+          >
+            <div class="flex items-center gap-1">
+              Status
+              @if (sortColumn === 'status') {
+                <span class="text-blue-600">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+              }
+            </div>
+          </th>
+          <th 
+            (click)="sort('joinedAt')"
+            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+          >
+            <div class="flex items-center gap-1">
+              Joined At
+              @if (sortColumn === 'joinedAt') {
+                <span class="text-blue-600">{{ sortDirection === 'asc' ? '↑' : '↓' }}</span>
+              }
+            </div>
+          </th>
+          <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+            Actions
+          </th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        @for (user of paginatedUsers; track user.id) {
+          <tr class="hover:bg-gray-50">
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              {{ user.email }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              {{ user.firstName }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              {{ user.lastName }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm">
+              @if (isOwner) {
+                <select
+                  [value]="user.status"
+                  (change)="onChangeRole(user.userId, $event)"
+                  class="block w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  @for (role of userRoles; track role) {
+                    <option [value]="role">{{ role }}</option>
+                  }
+                </select>
+              } @else {
+                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                  {{ user.status }}
+                </span>
+              }
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm">
+              @if (canManageUsers) {
+                <select
+                  [value]="user.status"
+                  (change)="onChangeStatus(user.userId, $event)"
+                  class="block w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                >
+                  @for (status of userStatuses; track status) {
+                    <option [value]="status">{{ status }}</option>
+                  }
+                </select>
+              } @else {
+                <span [ngClass]="{
+                  'bg-green-100 text-green-800': user.status === 'ACTIVE',
+                  'bg-yellow-100 text-yellow-800': user.status === 'INVITED',
+                  'bg-red-100 text-red-800': user.status === 'SUSPENDED',
+                  'bg-gray-100 text-gray-800': user.status === 'REMOVED'
+                }" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full">
+                  {{ user.status }}
+                </span>
+              }
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              {{ user.joinedAt | date:'short' }}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+              @if (isOwner) {
+                <button
+                  (click)="onRemoveUser(user.userId)"
+                  class="text-red-600 hover:text-red-900"
+                >
+                  Remove
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (totalPages > 1) {
+      <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+        <div class="flex-1 flex justify-between sm:hidden">
+          <button
+            (click)="previousPage()"
+            [disabled]="currentPage === 1"
+            class="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Previous
+          </button>
+          <button
+            (click)="nextPage()"
+            [disabled]="currentPage === totalPages"
+            class="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Next
+          </button>
+        </div>
+        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+          <div>
+            <p class="text-sm text-gray-700">
+              Showing
+              <span class="font-medium">{{ (currentPage - 1) * itemsPerPage + 1 }}</span>
+              to
+              <span class="font-medium">{{ Math.min(currentPage * itemsPerPage, users.length) }}</span>
+              of
+              <span class="font-medium">{{ users.length }}</span>
+              results
+            </p>
+          </div>
+          <div>
+            <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+              <button
+                (click)="previousPage()"
+                [disabled]="currentPage === 1"
+                class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              @for (page of [].constructor(totalPages); track $index; let i = $index) {
+                <button
+                  (click)="goToPage(i + 1)"
+                  [ngClass]="{
+                    'z-10 bg-blue-50 border-blue-500 text-blue-600': currentPage === i + 1,
+                    'bg-white border-gray-300 text-gray-500 hover:bg-gray-50': currentPage !== i + 1
+                  }"
+                  class="relative inline-flex items-center px-4 py-2 border text-sm font-medium"
+                >
+                  {{ i + 1 }}
+                </button>
+              }
+              <button
+                (click)="nextPage()"
+                [disabled]="currentPage === totalPages"
+                class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</div>

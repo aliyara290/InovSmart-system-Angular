@@ -1,12 +1,37 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/guards/auth.guard';
 
 export const routes: Routes = [
+  // Public Auth Routes
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./feature/auth/pages/login/login.component').then(
+        (m) => m.LoginComponent,
+      ),
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./feature/auth/pages/register/register.component').then(
+        (m) => m.RegisterComponent,
+      ),
+  },
+  {
+    path: 'auth/callback',
+    loadComponent: () =>
+      import('./feature/auth/pages/callback/callback.component').then(
+        (m) => m.CallbackComponent,
+      ),
+  },
+
+  // Protected Routes
   {
     path: '',
     loadComponent: () =>
       import('./core/layout/wrapper/wrapper.component').then((m) => m.WrapperComponent),
+    canActivate: [authGuard],
     children: [
-      // ── Dashboard ────────────────────────────────
       { path: '', redirectTo: 'dashboard/overview', pathMatch: 'full' },
       {
         path: 'dashboard/overview',
@@ -16,7 +41,7 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Sales ────────────────────────────────────
+      // Sales
       {
         path: 'sales/quotes',
         loadComponent: () =>
@@ -39,115 +64,56 @@ export const routes: Routes = [
           ),
       },
 
-      // ── Inventory ────────────────────────────────
+      //  Inventory
+      {
+        path: 'inventory/categories',
+        loadComponent: () =>
+          import('./feature/inventory/categories/pages/category-list/category-list.component').then(
+            (m) => m.CategoryListComponent,
+          ),
+      },
       {
         path: 'inventory/products',
         loadComponent: () =>
-          import('./feature/inventory/pages/products/products.component').then(
-            (m) => m.ProductsComponent,
+          import('./feature/inventory/products/pages/product-list/product-list.component').then(
+            (m) => m.ProductListComponent,
           ),
       },
       {
-        path: 'inventory/stock-levels',
+        path: 'inventory/stocks',
         loadComponent: () =>
-          import('./feature/inventory/pages/stock-levels/stock-levels.component').then(
-            (m) => m.StockLevelsComponent,
+          import('./feature/inventory/stock/pages/stock-list/stock-list.component').then(
+            (m) => m.StockListComponent,
           ),
       },
       {
-        path: 'inventory/stock-movements',
+        path: 'inventory/stocks/:productId/history',
         loadComponent: () =>
-          import('./feature/inventory/pages/stock-movements/stock-movements.component').then(
-            (m) => m.StockMovementsComponent,
+          import('./feature/inventory/stock-history/pages/history-list/history-list.component').then(
+            (m) => m.HistoryListComponent,
           ),
       },
 
-      // ── Suppliers ────────────────────────────────
+
+      //  Company
       {
-        path: 'suppliers/list',
-        loadComponent: () =>
-          import('./feature/suppliers/pages/suppliers-list/suppliers-list.component').then(
-            (m) => m.SuppliersListComponent,
-          ),
-      },
-      {
-        path: 'suppliers/purchase-orders',
-        loadComponent: () =>
-          import('./feature/suppliers/pages/purchase-orders/purchase-orders.component').then(
-            (m) => m.PurchaseOrdersComponent,
-          ),
-      },
-      {
-        path: 'suppliers/catalog',
-        loadComponent: () =>
-          import('./feature/suppliers/pages/supplier-catalog/supplier-catalog.component').then(
-            (m) => m.SupplierCatalogComponent,
+        path: 'company',
+        loadChildren: () =>
+          import('./feature/company/routes/company.routes').then(
+            (m) => m.companyRoutes
           ),
       },
 
-      // ── Documents ────────────────────────────────
+      //  Supply
       {
-        path: 'documents/generated-pdfs',
-        loadComponent: () =>
-          import('./feature/documents/pages/generated-pdfs/generated-pdfs.component').then(
-            (m) => m.GeneratedPdfsComponent,
-          ),
-      },
-      {
-        path: 'documents/download-center',
-        loadComponent: () =>
-          import('./feature/documents/pages/download-center/download-center.component').then(
-            (m) => m.DownloadCenterComponent,
-          ),
-      },
-      {
-        path: 'documents/status-tracking',
-        loadComponent: () =>
-          import('./feature/documents/pages/status-tracking/status-tracking.component').then(
-            (m) => m.StatusTrackingComponent,
+        path: 'supply',
+        loadChildren: () =>
+          import('./feature/supply/routes/supply.routes').then(
+            (m) => m.supplyRoutes
           ),
       },
 
-      // ── Employees ────────────────────────────────
-      {
-        path: 'employees/users',
-        loadComponent: () =>
-          import('./feature/employees/pages/users/users.component').then(
-            (m) => m.UsersComponent,
-          ),
-      },
-      {
-        path: 'employees/roles-permissions',
-        loadComponent: () =>
-          import('./feature/employees/pages/roles-permissions/roles-permissions.component').then(
-            (m) => m.RolesPermissionsComponent,
-          ),
-      },
-
-      // ── Company ──────────────────────────────────
-      {
-        path: 'company/profile',
-        loadComponent: () =>
-          import('./feature/company/pages/profile/profile.component').then(
-            (m) => m.ProfileComponent,
-          ),
-      },
-      {
-        path: 'company/settings',
-        loadComponent: () =>
-          import('./feature/company/pages/settings/settings.component').then(
-            (m) => m.CompanySettingsComponent,
-          ),
-      },
-      {
-        path: 'company/subscription',
-        loadComponent: () =>
-          import('./feature/company/pages/subscription/subscription.component').then(
-            (m) => m.SubscriptionComponent,
-          ),
-      },
-
-      // ── Settings ─────────────────────────────────
+      //  Settings
       {
         path: 'settings/integrations',
         loadComponent: () =>
@@ -163,7 +129,6 @@ export const routes: Routes = [
           ),
       },
 
-      // Wildcard redirect
       { path: '**', redirectTo: 'dashboard/overview' },
     ],
   },

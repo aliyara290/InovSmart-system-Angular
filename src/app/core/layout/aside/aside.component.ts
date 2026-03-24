@@ -27,6 +27,8 @@ import {
   PanelLeftClose,
   PanelLeft,
   Eye,
+  UserPlus,
+  AlertTriangle,
 } from 'lucide-angular';
 
 interface NavChild {
@@ -49,21 +51,16 @@ interface NavGroup {
   styleUrl: "aside.component.css"
 })
 export class AsideComponent {
-  /** Whether sidebar is collapsed (desktop) */
   collapsed = input<boolean>(false);
 
-  /** Whether sidebar is open on mobile */
   mobileOpen = input<boolean>(false);
 
-  /** Track which groups are expanded */
   private openGroups = signal<Set<string>>(new Set(['Dashboard']));
 
-  /* ── Icon refs ───────────────────────────────── */
   readonly chevronIcon = ChevronDown;
   readonly panelLeftCloseIcon = PanelLeftClose;
   readonly panelLeftIcon = PanelLeft;
 
-  /* ── Navigation structure ────────────────────── */
   readonly navGroups: NavGroup[] = [
     {
       label: 'Dashboard',
@@ -85,54 +82,55 @@ export class AsideComponent {
       label: 'Inventory',
       icon: Package,
       children: [
+        { label: 'Categories', route: '/inventory/categories', icon: ClipboardList },
         { label: 'Products', route: '/inventory/products', icon: Package },
-        { label: 'Stock Levels', route: '/inventory/stock-levels', icon: Warehouse },
-        { label: 'Stock Movements', route: '/inventory/stock-movements', icon: ArrowRightLeft },
+        { label: 'Stocks', route: '/inventory/stocks', icon: Warehouse },
       ],
     },
     {
-      label: 'Suppliers',
+      label: 'Supply',
       icon: Truck,
       children: [
-        { label: 'Suppliers List', route: '/suppliers/list', icon: Truck },
-        { label: 'Purchase Orders', route: '/suppliers/purchase-orders', icon: ClipboardList },
-        { label: 'Supplier Catalog', route: '/suppliers/catalog', icon: BookOpen },
+        { label: 'Suppliers', route: '/supply/suppliers', icon: Truck },
+        { label: 'Orders', route: '/supply/orders', icon: ClipboardList },
+        { label: 'Low Stock', route: '/supply/low-stock', icon: AlertTriangle },
       ],
     },
-    {
-      label: 'Documents',
-      icon: FileText,
-      children: [
-        { label: 'Generated PDFs', route: '/documents/generated-pdfs', icon: FileCheck },
-        { label: 'Download Center', route: '/documents/download-center', icon: Download },
-        { label: 'Status Tracking', route: '/documents/status-tracking', icon: Activity },
-      ],
-    },
-    {
-      label: 'Employees',
-      icon: Users,
-      children: [
-        { label: 'Users', route: '/employees/users', icon: Users },
-        { label: 'Roles & Permissions', route: '/employees/roles-permissions', icon: ShieldCheck },
-      ],
-    },
+    // {
+    //   label: 'Documents',
+    //   icon: FileText,
+    //   children: [
+    //     { label: 'Generated PDFs', route: '/documents/generated-pdfs', icon: FileCheck },
+    //     { label: 'Download Center', route: '/documents/download-center', icon: Download },
+    //     { label: 'Status Tracking', route: '/documents/status-tracking', icon: Activity },
+    //   ],
+    // },
+    // {
+    //   label: 'Employees',
+    //   icon: Users,
+    //   children: [
+    //     { label: 'Users', route: '/employees/users', icon: Users },
+    //     { label: 'Roles & Permissions', route: '/employees/roles-permissions', icon: ShieldCheck },
+    //   ],
+    // },
     {
       label: 'Company',
       icon: Building2,
       children: [
         { label: 'Profile', route: '/company/profile', icon: Building2 },
+        { label: 'Users', route: '/company/users', icon: Users },
+        { label: 'Invite User', route: '/company/invite', icon: UserPlus },
         { label: 'Settings', route: '/company/settings', icon: Settings },
-        { label: 'Subscription', route: '/company/subscription', icon: CreditCard },
       ],
     },
-    {
-      label: 'Settings',
-      icon: Settings,
-      children: [
-        { label: 'Integrations', route: '/settings/integrations', icon: Puzzle },
-        { label: 'Preferences', route: '/settings/preferences', icon: SlidersHorizontal },
-      ],
-    },
+    // {
+    //   label: 'Settings',
+    //   icon: Settings,
+    //   children: [
+    //     { label: 'Integrations', route: '/settings/integrations', icon: Puzzle },
+    //     { label: 'Preferences', route: '/settings/preferences', icon: SlidersHorizontal },
+    //   ],
+    // },
   ];
 
   toggleGroup(label: string): void {
@@ -152,8 +150,6 @@ export class AsideComponent {
   }
 
   toggleCollapsed(): void {
-    // Emit to parent — parent controls collapsed state
-    // Dispatching a custom DOM event the layout can listen to
     const event = new CustomEvent('sidebarToggle', { bubbles: true });
     document.dispatchEvent(event);
   }

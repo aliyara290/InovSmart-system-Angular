@@ -1,0 +1,60 @@
+<app-modal [title]="isEdit ? 'Edit Product' : 'New Product'" (closed)="closed.emit()">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="prodName">Name</label>
+        <input id="prodName" type="text" formControlName="name" placeholder="Product name" [class.input-error]="hasError('name')" />
+        @if (hasError('name')) { <span class="field-error">Name is required</span> }
+      </div>
+      <div class="form-group">
+        <label for="prodSku">SKU</label>
+        <input id="prodSku" type="text" formControlName="sku" placeholder="e.g. PRD-001" [class.input-error]="hasError('sku')" />
+        @if (hasError('sku')) { <span class="field-error">SKU is required</span> }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="prodDesc">Description (optional)</label>
+      <textarea id="prodDesc" formControlName="description" rows="2" placeholder="Product description"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="prodPrice">Price</label>
+        <input id="prodPrice" type="number" formControlName="price" step="0.01" min="0.01" [class.input-error]="hasError('price')" />
+        @if (hasError('price')) { <span class="field-error">Price must be positive</span> }
+      </div>
+      <div class="form-group">
+        <label for="prodCat">Category</label>
+        <select id="prodCat" formControlName="categoryId" [class.input-error]="hasError('categoryId')">
+          <option value="" disabled>Select category</option>
+          @for (cat of categories(); track cat.id) {
+            <option [value]="cat.id">{{ cat.name }}</option>
+          }
+        </select>
+        @if (hasError('categoryId')) { <span class="field-error">Category is required</span> }
+      </div>
+    </div>
+
+    <div class="form-row-3">
+      <div class="form-group">
+        <label for="prodStock">Stock</label>
+        <input id="prodStock" type="number" formControlName="stock" min="0" [class.input-error]="hasError('stock')" />
+      </div>
+      <div class="form-group">
+        <label for="prodMin">Min Stock</label>
+        <input id="prodMin" type="number" formControlName="minStock" min="0" [class.input-error]="hasError('minStock')" />
+        @if (form.get('minStock')?.hasError('minMax')) { <span class="field-error">Must be ≤ max</span> }
+      </div>
+      <div class="form-group">
+        <label for="prodMax">Max Stock</label>
+        <input id="prodMax" type="number" formControlName="maxStock" min="0" [class.input-error]="hasError('maxStock')" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn-submit">{{ isEdit ? 'Update' : 'Create' }}</button>
+    </div>
+  </form>
+</app-modal>
